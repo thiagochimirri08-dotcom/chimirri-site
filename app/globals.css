@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background-color: #f5f7fa;
+  color: #1a2332;
+}
+
+.card {
+  @apply rounded-xl bg-white border border-gray-200/70 shadow-sm;
+}
