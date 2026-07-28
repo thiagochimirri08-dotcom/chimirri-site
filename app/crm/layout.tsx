@@ -15,6 +15,9 @@ export default async function CrmLayout({ children }: { children: React.ReactNod
           <Link href="/crm" className="font-semibold">
             Chimirri Transportes — CRM
           </Link>
+          <Link href="/crm/marketing" className="text-sm text-white/80 hover:text-white">
+            Marketing
+          </Link>
           <Link href="/crm/configuracoes" className="text-sm text-white/80 hover:text-white">
             Configurações
           </Link>
