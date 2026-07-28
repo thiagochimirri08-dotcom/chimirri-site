@@ -6,11 +6,29 @@
   color-scheme: light;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background-color: #f5f7fa;
-  color: #1a2332;
+  background-color: #faf9f5;
+  color: #0f172a;
 }
 
 .card {
-  @apply rounded-xl bg-white border border-gray-200/70 shadow-sm;
+  @apply rounded-2xl bg-white border border-slate-200/70 shadow-sm;
+}
+
+/* Marquee de escolas no hero (pausa ao passar o mouse) */
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
+  }
 }

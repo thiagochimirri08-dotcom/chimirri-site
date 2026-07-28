@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Poppins, Inter } from "next/font/google";
+import { Sora, Inter } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -7,10 +7,10 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import JsonLd from "@/components/JsonLd";
 import { company } from "@/lib/company";
 
-const poppins = Poppins({
+const sora = Sora({
   subsets: ["latin"],
-  weight: ["500", "600"],
-  variable: "--font-poppins",
+  weight: ["600", "700", "800"],
+  variable: "--font-sora",
   display: "swap",
   preload: true,
 });
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${poppins.variable} ${inter.variable}`}>
+    <html lang="pt-BR" className={`${sora.variable} ${inter.variable}`}>
       <body className="font-sans antialiased">
         <JsonLd />
         <Header />
