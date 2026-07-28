@@ -53,3 +53,50 @@ export const differentials = [
 
 export const waMessage =
   "?text=" + encodeURIComponent("Olá! Gostaria de saber mais sobre o transporte da Chimirri Transportes.");
+
+export const waOrcamento =
+  "?text=" +
+  encodeURIComponent("Olá! Gostaria de consultar vagas e orçamento para transporte escolar.");
+
+// Diferenciais / serviços (ícones = nomes de lucide-react)
+export const services = [
+  {
+    icon: "Bus",
+    title: "Transporte Escolar Especializado",
+    desc: "Rotas dedicadas às escolas da região, com pontualidade todos os dias.",
+  },
+  {
+    icon: "Route",
+    title: "Viagens, Turismo e Translados",
+    desc: "Grupos, eventos e empresas com o mesmo padrão de segurança e conforto.",
+  },
+  {
+    icon: "ShieldCheck",
+    title: "Segurança Máxima",
+    desc: "Motoristas habilitados, veículo vistoriado e legalizado.",
+  },
+  {
+    icon: "Clock",
+    title: "Conforto e Pontualidade",
+    desc: "Ar-condicionado e rotas otimizadas para chegar sempre no horário.",
+  },
+] as const;
+
+// Passos "Como funciona"
+export const steps = [
+  {
+    n: 1,
+    title: "Faça seu orçamento",
+    desc: "Clique no botão e fale com a gente no WhatsApp.",
+  },
+  {
+    n: 2,
+    title: "Garanta a vaga",
+    desc: "Alinhamos os horários e fechamos o contrato digital.",
+  },
+  {
+    n: 3,
+    title: "Embarque seguro",
+    desc: "Seu filho viaja com tranquilidade todos os dias.",
+  },
+] as const;
