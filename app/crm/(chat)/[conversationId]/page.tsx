@@ -1,5 +1,7 @@
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
-import { sendMessageAction, toggleAiPausedAction } from "../actions";
+import { sendMessageAction, toggleAiPausedAction } from "../../actions";
+import MarkRead from "./MarkRead";
 
 export const dynamic = "force-dynamic";
 
@@ -34,16 +36,30 @@ export default async function ConversationPage({
   const sourceLabel = (s: string) => (s === "ai" ? "IA" : s === "app" ? "app" : "api");
 
   return (
-    <div className="max-w-3xl mx-auto p-4 flex flex-col h-[calc(100vh-56px)]">
-      <div className="mb-3 flex items-center justify-between">
-        <div>
-          <h1 className="font-semibold text-slate-800">{contact?.name || contact?.wa_id}</h1>
-          <p className="text-xs text-slate-400">{contact?.wa_id}</p>
+    <div className="flex h-full flex-col">
+      <MarkRead conversationId={params.conversationId} />
+
+      {/* Cabeçalho da conversa */}
+      <div className="flex items-center justify-between gap-2 border-b border-slate-200 bg-white px-4 py-3">
+        <div className="flex items-center gap-2 min-w-0">
+          <Link
+            href="/crm"
+            className="md:hidden -ml-1 rounded p-1 text-slate-500 hover:bg-slate-100"
+            aria-label="Voltar para a lista"
+          >
+            ←
+          </Link>
+          <div className="min-w-0">
+            <h1 className="truncate font-semibold text-slate-800">
+              {contact?.name || contact?.wa_id}
+            </h1>
+            <p className="truncate text-xs text-slate-400">{contact?.wa_id}</p>
+          </div>
         </div>
         <form action={toggleAi}>
           <button
             type="submit"
-            className={`text-xs px-3 py-1.5 rounded-full border ${
+            className={`shrink-0 text-xs px-3 py-1.5 rounded-full border ${
               isPaused
                 ? "border-slate-300 text-slate-500 bg-white"
                 : "border-emerald-300 text-emerald-700 bg-emerald-50"
@@ -54,17 +70,18 @@ export default async function ConversationPage({
         </form>
       </div>
 
-      <div className="flex-1 overflow-y-auto space-y-2 bg-white border border-slate-200 rounded-lg p-4 mb-3">
+      {/* Mensagens */}
+      <div className="flex-1 overflow-y-auto space-y-2 p-4">
         {messages?.map((m) => (
           <div
             key={m.id}
-            className={`max-w-[75%] rounded-lg px-3 py-2 text-sm ${
+            className={`max-w-[75%] rounded-lg px-3 py-2 text-sm shadow-sm ${
               m.direction === "outbound"
                 ? "ml-auto bg-[#0C447C] text-white"
-                : "bg-slate-100 text-slate-800"
+                : "bg-white text-slate-800"
             }`}
           >
-            <p>{m.body}</p>
+            <p className="whitespace-pre-wrap break-words">{m.body}</p>
             <p
               className={`text-[10px] mt-1 ${
                 m.direction === "outbound" ? "text-white/70" : "text-slate-400"
@@ -80,12 +97,14 @@ export default async function ConversationPage({
         )}
       </div>
 
-      <form action={boundSend} className="flex gap-2">
+      {/* Campo de envio */}
+      <form action={boundSend} className="flex gap-2 border-t border-slate-200 bg-white p-3">
         <input
           type="text"
           name="body"
           placeholder="Escreva uma mensagem..."
           required
+          autoComplete="off"
           className="flex-1 rounded-md border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#0C447C]"
         />
         <button
