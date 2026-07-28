@@ -16,11 +16,28 @@ export async function sendMessageAction(conversationId: string, waId: string, fo
   if (!body) return;
 
   await sendWhatsAppMessage({ conversationId, waId, text: body });
-  revalidatePath(`/crm/${conversationId}`);
+
+  // Enviar implica que o atendente está com a conversa aberta.
+  const supabase = createClient();
+  await supabase
+    .from("conversations")
+    .update({ last_read_at: new Date().toISOString() })
+    .eq("id", conversationId);
+
+  revalidatePath("/crm", "layout");
 }
 
 export async function toggleAiPausedAction(conversationId: string, paused: boolean) {
   const supabase = createClient();
   await supabase.from("conversations").update({ ai_paused: paused }).eq("id", conversationId);
   revalidatePath(`/crm/${conversationId}`);
+}
+
+export async function markConversationReadAction(conversationId: string) {
+  const supabase = createClient();
+  await supabase
+    .from("conversations")
+    .update({ last_read_at: new Date().toISOString() })
+    .eq("id", conversationId);
+  revalidatePath("/crm", "layout");
 }
