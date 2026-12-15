@@ -1,5 +1,5 @@
 import { MessageCircle } from "lucide-react";
-import { company, waMessage } from "@/lib/company";
+import { waConfirmPath } from "@/lib/company";
 
 export default function CtaBand() {
   return (
@@ -10,9 +10,7 @@ export default function CtaBand() {
         </h2>
         <p className="text-brand-dark/80">Fale agora com a Chimirri Transportes.</p>
         <a
-          href={company.whatsappUrl + waMessage}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={waConfirmPath}
           className="inline-flex items-center gap-2 rounded-full bg-brand-dark px-6 py-3 font-medium text-white transition-transform hover:scale-105"
         >
           <MessageCircle size={20} /> Falar no WhatsApp

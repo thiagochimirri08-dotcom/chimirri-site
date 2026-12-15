@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
 import { Menu, X, MessageCircle } from "lucide-react";
-import { company, waOrcamento } from "@/lib/company";
+import { waConfirmPath } from "@/lib/company";
 
 const nav = [
   { href: "/", label: "Início" },
@@ -45,9 +45,7 @@ export default function Header() {
             </Link>
           ))}
           <a
-            href={company.whatsappUrl + waOrcamento}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={waConfirmPath}
             className="inline-flex items-center gap-2 rounded-full bg-brand-gold px-4 py-2 font-semibold text-brand-dark transition hover:brightness-105"
           >
             <MessageCircle size={16} /> Fale Conosco
@@ -80,9 +78,7 @@ export default function Header() {
             </Link>
           ))}
           <a
-            href={company.whatsappUrl + waOrcamento}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={waConfirmPath}
             onClick={() => setOpen(false)}
             className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-gold px-4 py-2.5 font-semibold text-brand-dark"
           >

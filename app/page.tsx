@@ -6,12 +6,12 @@ import {
   Bus,
   Route,
 } from "lucide-react";
-import { company, waOrcamento, services, steps } from "@/lib/company";
+import { services, steps, waConfirmPath } from "@/lib/company";
 import SchoolMarquee from "@/components/SchoolMarquee";
 
 const icons = { ShieldCheck, Clock, Bus, Route } as const;
 
-const ctaHref = company.whatsappUrl + waOrcamento;
+const ctaHref = waConfirmPath;
 const ctaLabel = "Consulte Vagas e Orçamentos via WhatsApp";
 
 export default function Home() {
@@ -40,8 +40,6 @@ export default function Home() {
           </p>
           <a
             href={ctaHref}
-            target="_blank"
-            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full bg-brand-gold px-6 py-3.5 text-sm font-semibold text-brand-dark shadow-lg transition-transform hover:scale-105 sm:text-base"
           >
             <MessageCircle size={20} /> {ctaLabel}
@@ -116,8 +114,6 @@ export default function Home() {
           </p>
           <a
             href={ctaHref}
-            target="_blank"
-            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full bg-brand-gold px-6 py-3.5 text-sm font-semibold text-brand-dark shadow-lg transition-transform hover:scale-105 sm:text-base"
           >
             <MessageCircle size={20} /> {ctaLabel}
