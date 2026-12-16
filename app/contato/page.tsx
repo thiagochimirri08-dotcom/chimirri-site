@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { MapPin, Phone, Mail, Clock, MessageCircle } from "lucide-react";
-import { company, waMessage } from "@/lib/company";
+import { company, waConfirmPath } from "@/lib/company";
 import ContactForm from "@/components/ContactForm";
 
 export const metadata: Metadata = {
@@ -40,9 +40,7 @@ export default function Contato() {
             </li>
           </ul>
           <a
-            href={company.whatsappUrl + waMessage}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={waConfirmPath}
             className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 font-medium text-white transition-transform hover:scale-105"
           >
             <MessageCircle size={20} /> Falar no WhatsApp

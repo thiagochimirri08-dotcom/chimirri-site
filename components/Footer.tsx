@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { MapPin, Phone, Mail, Clock, MessageCircle } from "lucide-react";
-import { company, waOrcamento } from "@/lib/company";
+import { company, waConfirmPath } from "@/lib/company";
 
 export default function Footer() {
   return (
@@ -48,9 +48,7 @@ export default function Footer() {
             </li>
             <li>
               <a
-                href={company.whatsappUrl + waOrcamento}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={waConfirmPath}
                 className="hover:text-brand-gold"
               >
                 WhatsApp
@@ -90,9 +88,7 @@ export default function Footer() {
             <Clock size={16} /> {company.hours}
           </p>
           <a
-            href={company.whatsappUrl + waOrcamento}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={waConfirmPath}
             className="mt-2 inline-flex items-center gap-2 rounded-full bg-brand-gold px-4 py-2 font-semibold text-brand-dark transition hover:brightness-105"
           >
             <MessageCircle size={16} /> Fale no WhatsApp

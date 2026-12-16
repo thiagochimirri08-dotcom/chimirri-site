@@ -100,3 +100,7 @@ export const steps = [
     desc: "Seu filho viaja com tranquilidade todos os dias.",
   },
 ] as const;
+
+// Todos os botões de WhatsApp do site passam por esta página de confirmação
+// (conversão do Google Ads); ela abre o WhatsApp em seguida.
+export const waConfirmPath = "/orcenviado";
